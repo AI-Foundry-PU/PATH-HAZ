@@ -27,10 +27,17 @@ $ pip install cvxpy
 ```
 
 ### Data
-The datasets will be shared soon.
+`hsr.zip` and `avl.zip` hold our pre-processed versions of the [HSR](https://doi.org/10.6084/m9.figshare.15087882) ([Zhang et al., 2022](https://doi.org/10.1038/s41597-022-01349-8)) and [AVL](https://www.kaggle.com/datasets/sacharavya/ttc-bus-stop-level-avl-data) (Toronto Transit Commission) datasets. From the repository root, run
+
+```shell
+$ unzip hsr.zip
+$ unzip avl.zip
+```
+
+The Logistics dataset will be shared soon.
 
 ### Train
-`scripts/configs/` holds the configuration of each benchmark selected by validation RMSE (search space in the paper's appendix). Run
+`scripts/configs/` holds the configuration of each benchmark selected by validation RMSE. Run
 
 ```shell
 $ CONFIG=scripts/configs/logistics.env SEED=42 bash scripts/train.sh
@@ -38,7 +45,7 @@ $ CONFIG=scripts/configs/hsr.env SEED=42 bash scripts/train.sh
 $ CONFIG=scripts/configs/avl.env SEED=42 bash scripts/train.sh
 ```
 
-Checkpoints and results are written to `runs/<benchmark>/`.
+Checkpoints and results are written to `runs/<benchmark>/`. For a new dataset, tune the configuration over the hyperparameter search space in the paper's appendix.
 
 ### Evaluate
 Run
